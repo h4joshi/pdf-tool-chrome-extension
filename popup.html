@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Pixel Forge</title>
+  <link rel="stylesheet" href="css/popup.css" />
+</head>
+<body>
+  <header class="pf-header">
+    <div class="pf-logo">
+      <span class="pf-logo-mark"></span>
+      <div>
+        <div class="pf-brand">PIXEL FORGE</div>
+        <div class="pf-tag">PDF · IMG · ZIP</div>
+      </div>
+    </div>
+    <button id="open-tab" class="pf-icon-btn" data-testid="open-fullpage-btn" title="Open full workspace">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M21 3l-9 9M10 21H3v-7M3 21l9-9"/></svg>
+    </button>
+  </header>
+
+  <main class="pf-main">
+    <div class="pf-mode-switch" role="tablist">
+      <button class="pf-mode active" data-mode="pdf2img" data-testid="mode-pdf2img">PDF → Images</button>
+      <button class="pf-mode" data-mode="img2pdf" data-testid="mode-img2pdf">Images → PDF</button>
+    </div>
+
+    <!-- PDF -> IMG -->
+    <section class="pf-panel" id="panel-pdf2img">
+      <label class="pf-drop" id="drop-pdf" data-testid="drop-pdf">
+        <input type="file" id="file-pdf" accept="application/pdf" hidden data-testid="file-input-pdf" />
+        <div class="pf-drop-inner">
+          <div class="pf-drop-ico">PDF</div>
+          <div class="pf-drop-title">Drop a PDF here</div>
+          <div class="pf-drop-sub">or click to browse</div>
+        </div>
+      </label>
+
+      <div class="pf-row">
+        <label class="pf-field">
+          <span>Format</span>
+          <select id="img-format" data-testid="img-format-select">
+            <option value="png">PNG</option>
+            <option value="jpeg">JPEG</option>
+          </select>
+        </label>
+        <label class="pf-field">
+          <span>Scale</span>
+          <select id="img-scale" data-testid="img-scale-select">
+            <option value="1">1×</option>
+            <option value="1.5" selected>1.5×</option>
+            <option value="2">2×</option>
+            <option value="3">3×</option>
+          </select>
+        </label>
+      </div>
+
+      <button id="btn-convert-pdf" class="pf-btn pf-btn-primary" disabled data-testid="convert-pdf-btn">
+        Convert & Download ZIP
+      </button>
+      <div class="pf-progress" id="prog-pdf" hidden>
+        <div class="pf-progress-bar"><span></span></div>
+        <div class="pf-progress-label" data-testid="progress-label-pdf">Working…</div>
+      </div>
+    </section>
+
+    <!-- IMG -> PDF -->
+    <section class="pf-panel" id="panel-img2pdf" hidden>
+      <label class="pf-drop" id="drop-img" data-testid="drop-img">
+        <input type="file" id="file-img" accept="image/*" multiple hidden data-testid="file-input-img" />
+        <div class="pf-drop-inner">
+          <div class="pf-drop-ico">IMG</div>
+          <div class="pf-drop-title">Drop images here</div>
+          <div class="pf-drop-sub">PNG · JPEG · WebP — multiple OK</div>
+        </div>
+      </label>
+
+      <ul class="pf-list" id="img-list" data-testid="img-list"></ul>
+
+      <div class="pf-row">
+        <label class="pf-field">
+          <span>Page size</span>
+          <select id="pdf-size" data-testid="pdf-size-select">
+            <option value="a4">A4</option>
+            <option value="letter">Letter</option>
+            <option value="fit">Fit to image</option>
+          </select>
+        </label>
+        <label class="pf-field">
+          <span>Orientation</span>
+          <select id="pdf-orient" data-testid="pdf-orient-select">
+            <option value="p">Portrait</option>
+            <option value="l">Landscape</option>
+          </select>
+        </label>
+      </div>
+
+      <button id="btn-convert-img" class="pf-btn pf-btn-primary" disabled data-testid="convert-img-btn">
+        Build PDF
+      </button>
+      <div class="pf-progress" id="prog-img" hidden>
+        <div class="pf-progress-bar"><span></span></div>
+        <div class="pf-progress-label" data-testid="progress-label-img">Working…</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pf-footer">
+    <span>100% on-device</span>
+    <span class="pf-dot"></span>
+    <span>Nothing uploaded</span>
+  </footer>
+
+  <script src="libs/jspdf.umd.min.js"></script>
+  <script src="libs/jszip.min.js"></script>
+  <script type="module" src="js/popup.js"></script>
+</body>
+</html>

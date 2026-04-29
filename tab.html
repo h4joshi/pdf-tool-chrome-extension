@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Pixel Forge — Workspace</title>
+  <link rel="stylesheet" href="css/tab.css" />
+</head>
+<body>
+  <div class="grain"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div class="brand-text">
+        <div class="brand-name">PIXEL FORGE</div>
+        <div class="brand-sub">PDF · IMG · ZIP — local only</div>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-mode="pdf2img" data-testid="tab-pdf2img">PDF → Images</button>
+      <button class="tab" data-mode="img2pdf" data-testid="tab-img2pdf">Images → PDF</button>
+    </nav>
+    <div class="status">
+      <span class="dot"></span>
+      <span>OFFLINE-SAFE</span>
+    </div>
+  </header>
+
+  <main class="canvas">
+    <!-- PDF -> IMG -->
+    <section class="stage" id="stage-pdf2img">
+      <aside class="side">
+        <h2 class="side-title">SOURCE</h2>
+        <label class="dropzone" id="drop-pdf" data-testid="tab-drop-pdf">
+          <input type="file" id="file-pdf" accept="application/pdf" hidden data-testid="tab-file-input-pdf" />
+          <div class="dz-mark">PDF</div>
+          <div class="dz-title">Drop a PDF</div>
+          <div class="dz-sub">or click to browse</div>
+        </label>
+
+        <div class="meta" id="pdf-meta" hidden data-testid="pdf-meta">
+          <div class="meta-row"><span>File</span><strong id="pdf-name">—</strong></div>
+          <div class="meta-row"><span>Pages</span><strong id="pdf-pages">—</strong></div>
+          <div class="meta-row"><span>Size</span><strong id="pdf-size-meta">—</strong></div>
+        </div>
+
+        <h2 class="side-title">OPTIONS</h2>
+        <div class="field">
+          <label>FORMAT</label>
+          <div class="seg">
+            <button class="seg-btn active" data-fmt="png" data-testid="fmt-png">PNG</button>
+            <button class="seg-btn" data-fmt="jpeg" data-testid="fmt-jpeg">JPEG</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>SCALE</label>
+          <div class="seg">
+            <button class="seg-btn" data-scale="1">1×</button>
+            <button class="seg-btn active" data-scale="1.5">1.5×</button>
+            <button class="seg-btn" data-scale="2">2×</button>
+            <button class="seg-btn" data-scale="3">3×</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>PAGES</label>
+          <input type="text" id="page-range" placeholder="e.g. 1-3,5,7-9 (blank = all)" data-testid="page-range" />
+        </div>
+
+        <button id="btn-convert-pdf" class="cta" disabled data-testid="tab-convert-pdf-btn">
+          <span>CONVERT &amp; DOWNLOAD ZIP</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+        <div class="progress" id="prog-pdf" hidden>
+          <div class="bar"><span></span></div>
+          <div class="bar-label" id="prog-pdf-label" data-testid="tab-progress-label-pdf">Working…</div>
+        </div>
+      </aside>
+
+      <section class="preview">
+        <div class="preview-head">
+          <h2>PREVIEW</h2>
+          <span id="preview-count" class="chip" data-testid="preview-count">0 pages</span>
+        </div>
+        <div class="grid" id="pdf-preview" data-testid="pdf-preview">
+          <div class="empty">
+            <div class="empty-mark"></div>
+            <p>Drop a PDF on the left to see live thumbnails</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- IMG -> PDF -->
+    <section class="stage" id="stage-img2pdf" hidden>
+      <aside class="side">
+        <h2 class="side-title">SOURCES</h2>
+        <label class="dropzone" id="drop-img" data-testid="tab-drop-img">
+          <input type="file" id="file-img" accept="image/*" multiple hidden data-testid="tab-file-input-img" />
+          <div class="dz-mark">IMG</div>
+          <div class="dz-title">Drop images</div>
+          <div class="dz-sub">multi-select · PNG · JPEG · WebP</div>
+        </label>
+
+        <h2 class="side-title">OPTIONS</h2>
+        <div class="field">
+          <label>PAGE SIZE</label>
+          <div class="seg">
+            <button class="seg-btn active" data-pdfsize="a4">A4</button>
+            <button class="seg-btn" data-pdfsize="letter">Letter</button>
+            <button class="seg-btn" data-pdfsize="fit">Fit</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>ORIENTATION</label>
+          <div class="seg">
+            <button class="seg-btn active" data-orient="p">Portrait</button>
+            <button class="seg-btn" data-orient="l">Landscape</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>MARGIN (mm)</label>
+          <input type="number" id="margin" value="0" min="0" max="40" data-testid="margin-input" />
+        </div>
+        <div class="field">
+          <label>FILE NAME</label>
+          <input type="text" id="pdf-name-input" placeholder="merged.pdf" data-testid="pdf-name-input" />
+        </div>
+
+        <button id="btn-convert-img" class="cta" disabled data-testid="tab-convert-img-btn">
+          <span>BUILD PDF</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+        <div class="progress" id="prog-img" hidden>
+          <div class="bar"><span></span></div>
+          <div class="bar-label" id="prog-img-label" data-testid="tab-progress-label-img">Working…</div>
+        </div>
+      </aside>
+
+      <section class="preview">
+        <div class="preview-head">
+          <h2>PAGE ORDER</h2>
+          <div class="row">
+            <span id="img-count" class="chip" data-testid="img-count">0 images</span>
+            <button id="clear-imgs" class="ghost" data-testid="clear-imgs-btn">Clear</button>
+          </div>
+        </div>
+        <div class="grid sortable" id="img-grid" data-testid="img-grid">
+          <div class="empty">
+            <div class="empty-mark"></div>
+            <p>Drop images on the left. Drag tiles to reorder.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footbar">
+    <span>v1.0.0</span>
+    <span>·</span>
+    <span>Built with pdf.js · jsPDF · JSZip</span>
+    <span>·</span>
+    <span>Nothing leaves your browser</span>
+  </footer>
+
+  <script src="libs/jspdf.umd.min.js"></script>
+  <script src="libs/jszip.min.js"></script>
+  <script type="module" src="js/tab.js"></script>
+</body>
+</html>
