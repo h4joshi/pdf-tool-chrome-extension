@@ -52,7 +52,15 @@ export async function renderPdfPageToCanvas(pdf, pageNum, scale = 1.5) {
 
 export function canvasToBlob(canvas, format = "png", quality = 0.92) {
   const mime = format === "jpeg" ? "image/jpeg" : "image/png";
-  return new Promise((resolve) => canvas.toBlob(resolve, mime, quality));
+  return new Promise((resolve, reject) =>
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        reject(new Error("Failed to encode image from rendered canvas."));
+        return;
+      }
+      resolve(blob);
+    }, mime, quality),
+  );
 }
 
 export async function pdfToImagesZip({
@@ -65,6 +73,9 @@ export async function pdfToImagesZip({
 }) {
   const pdf = await loadPdfDocument(arrayBuffer);
   const pages = parsePageRange(pageRange, pdf.numPages);
+  if (!pages.length) {
+    throw new Error("No valid pages selected. Use values like 1-3,5 or leave blank for all pages.");
+  }
   const zip = new JSZip();
   const folder = zip.folder(baseName);
   const ext = format === "jpeg" ? "jpg" : "png";

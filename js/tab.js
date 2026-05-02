@@ -34,7 +34,6 @@ $$(".tab").forEach((t) =>
 // ============ PDF -> IMG ============
 const dropPdf = $("#drop-pdf");
 const filePdf = $("#file-pdf");
-dropPdf.addEventListener("click", () => filePdf.click());
 filePdf.addEventListener("change", (e) => handlePdf(e.target.files?.[0]));
 attachDnd(dropPdf, (files) => {
   const f = Array.from(files).find(
@@ -72,6 +71,7 @@ async function handlePdf(file) {
   $("#btn-convert-pdf").disabled = false;
   $(".dz-title", dropPdf).textContent = file.name;
   $(".dz-sub", dropPdf).textContent = `${(file.size / 1024 / 1024).toFixed(2)} MB · ready`;
+  filePdf.value = "";
 
   await renderPdfThumbs();
 }
@@ -133,7 +133,6 @@ $("#btn-convert-pdf").addEventListener("click", async () => {
 // ============ IMG -> PDF ============
 const dropImg = $("#drop-img");
 const fileImg = $("#file-img");
-dropImg.addEventListener("click", () => fileImg.click());
 fileImg.addEventListener("change", (e) => addImages(e.target.files));
 attachDnd(dropImg, addImages);
 
@@ -157,6 +156,7 @@ function addImages(files) {
     state.imageFiles.push({ id: ++_id, file: f, url: URL.createObjectURL(f) });
   }
   renderImageGrid();
+  fileImg.value = "";
 }
 
 $("#clear-imgs").addEventListener("click", () => {
