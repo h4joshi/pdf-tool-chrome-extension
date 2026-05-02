@@ -30,7 +30,6 @@ $("#open-tab").addEventListener("click", () => {
 // PDF dropzone
 const dropPdf = $("#drop-pdf");
 const filePdf = $("#file-pdf");
-dropPdf.addEventListener("click", () => filePdf.click());
 filePdf.addEventListener("change", (e) => handlePdf(e.target.files?.[0]));
 attachDnd(dropPdf, (files) => {
   const f = Array.from(files).find((x) => x.type === "application/pdf" || x.name.toLowerCase().endsWith(".pdf"));
@@ -44,6 +43,7 @@ async function handlePdf(file) {
   $("#btn-convert-pdf").disabled = false;
   $(".pf-drop-title", dropPdf).textContent = file.name;
   $(".pf-drop-sub", dropPdf).textContent = `${(file.size / 1024 / 1024).toFixed(2)} MB · ready`;
+  filePdf.value = "";
 }
 
 $("#btn-convert-pdf").addEventListener("click", async () => {
@@ -80,7 +80,6 @@ $("#btn-convert-pdf").addEventListener("click", async () => {
 // IMG dropzone
 const dropImg = $("#drop-img");
 const fileImg = $("#file-img");
-dropImg.addEventListener("click", () => fileImg.click());
 fileImg.addEventListener("change", (e) => addImages(e.target.files));
 attachDnd(dropImg, addImages);
 
@@ -90,6 +89,7 @@ function addImages(files) {
     imageFiles.push(f);
   }
   renderImageList();
+  fileImg.value = "";
 }
 
 function renderImageList() {
